@@ -1,0 +1,47 @@
+capture:
+  method: "scrcpy"  # scrcpy, adb, emulator
+  fps: 30
+  window_title: "scrcpy"  # Para scrcpy o nombre del emulador
+  device_id: null  # Para ADB, null = primer dispositivo
+
+detection:
+  table:
+    hsv_lower: [190, 100, 100]  # Azul del tapete
+    hsv_upper: [210, 255, 220]
+    min_area: 100000  # Área mínima de la mesa
+  
+  balls:
+    hough_param1: 50
+    hough_param2: 30
+    min_radius: 15
+    max_radius: 35
+    min_dist: 40  # Distancia mínima entre bolas
+  
+  classification:
+    white_threshold: 200  # RGB para bola blanca
+    striped_ratio: 0.20  # % de blanco para rayada
+
+physics:
+  ball_radius: 20  # Radio en píxeles
+  max_trajectory_distance: 2000
+  min_shot_distance: 50
+  collision_tolerance: 5
+
+overlay:
+  opacity: 0.7
+  line_width: 3
+  show_aim_point: true
+  show_pocket_line: true
+  max_trajectories: 3
+  colors:
+    trajectory1: [255, 255, 0, 200]  # Amarillo
+    trajectory2: [0, 255, 0, 180]    # Verde  
+    trajectory3: [255, 0, 0, 180]    # Rojo
+    pocket_line: [255, 255, 255, 150]
+    aim_point: [0, 255, 255, 200]
+
+debug:
+  save_screenshots: false
+  show_detection_windows: false
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
